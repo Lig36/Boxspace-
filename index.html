@@ -509,6 +509,18 @@ ul{list-style:none}
 }
 .bx-calc-actions{display:flex;flex-direction:column;gap:10px}
 
+
+.bx-calc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;background:var(--soft);padding:5px;border-radius:12px;border:1px solid var(--line)}
+.bx-calc-tab{padding:9px 10px;border-radius:9px;font-size:.84rem;font-weight:700;color:var(--muted);transition:.18s;text-align:center}
+.bx-calc-tab.active{background:#fff;color:var(--brand-dark);box-shadow:var(--shadow-sm)}
+.bx-custom-box{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
+.bx-custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bx-custom-info{margin-top:10px;font-size:.8rem;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;line-height:1.5}
+.bx-calc-sublines{margin:-4px 0 12px 0;padding:8px 12px;background:rgba(255,255,255,.06);border-radius:10px;font-size:.8rem;color:rgba(255,255,255,.78);display:flex;flex-direction:column;gap:4px}
+.bx-calc-subline{display:flex;justify-content:space-between;gap:10px}
+.bx-calc-print-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.24)}
+.bx-calc-print-btn:hover{background:rgba(255,255,255,.2)}
+
 /* ============ TESTIMONIALS ============ */
 .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .review{
@@ -758,8 +770,55 @@ ul{list-style:none}
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
 </style>
+
+<!-- ==================== META PIXEL, TIKTOK PIXEL & GOOGLE TAG (ใส่เลข ID ของคุณ) ==================== -->
+<script>
+  window.BX_META_PIXEL_ID = '1584587713697314';
+  window.BX_TIKTOK_PIXEL_ID = 'DCD5F1JC77UE19KLU2GG';
+  window.BX_GA4_ID = '';        // ใส่รหัส Google Analytics 4 เช่น 'G-XXXXXXXXXX'
+  window.BX_GOOGLE_ADS_ID = ''; // ใส่รหัส Google Ads เช่น 'AW-XXXXXXXXXX'
+
+  if (window.BX_META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.BX_META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  if (window.BX_TIKTOK_PIXEL_ID) {
+    !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];
+    ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];
+    ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};
+    for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);
+    ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};
+    ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";
+    ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date;
+    ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=document.createElement("script");
+    o.type="text/javascript";o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;
+    var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+    ttq.load(window.BX_TIKTOK_PIXEL_ID);
+    ttq.page();
+    }(window,document,'ttq');
+  }
+  if (window.BX_GA4_ID || window.BX_GOOGLE_ADS_ID) {
+    var primaryGtagId = window.BX_GA4_ID || window.BX_GOOGLE_ADS_ID;
+    var gs = document.createElement('script');
+    gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(primaryGtagId);
+    document.head.appendChild(gs);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    if (window.BX_GA4_ID) gtag('config', window.BX_GA4_ID);
+    if (window.BX_GOOGLE_ADS_ID) gtag('config', window.BX_GOOGLE_ADS_ID);
+  }
+</script>
+
 </head>
 <body id="top">
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1584587713697314&ev=PageView&noscript=1" alt=""></noscript>
 
 <!-- ==================== SKIP LINK ==================== -->
 <a class="skip-link" href="#main">ข้ามไปเนื้อหาหลัก</a>
@@ -1207,7 +1266,7 @@ ul{list-style:none}
         <div class="prep-card">
           <div class="prep-card__ico">🚛</div>
           <h3>3. เช็กทางรถเฮี๊ยบเข้าหน้างาน</h3>
-          <p>เพื่อให้วันส่งมอบยกวางลงตำแหน่งได้ราบรื่นภายในวันเดียว ควรตรวจสอบล่วงหน้า</p>
+          <p>รุ่น 3×3 ถึง 4×6 ม. ประกอบสำเร็จยกวางด้วยรถเฮี๊ยบ (รุ่นใหญ่กว่า 4×6 ม. ขนส่งวัสดุไปประกอบหน้างาน)</p>
           <ul>
             <li>ทางเข้ากว้างประมาณ 3.5 ม. ขึ้นไป พื้นไม่หล่มหรือลาดชันเกินไป</li>
             <li>จุดยกวางไม่มีสายไฟแรงสูงหรือกิ่งไม้ใหญ่พาดขวางระยะเครน</li>
@@ -1395,47 +1454,98 @@ ul{list-style:none}
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">🧮 ประเมินงบเบื้องต้นฟรี</span>
-        <h2 class="h2">คำนวณราคาบ้าน + ค่าขนส่ง</h2>
-        <p class="lead">เลือกรุ่น ออปชันเสริม และระยะทางจากสาขาใกล้บ้าน เพื่อดูงบคร่าวๆ แล้วส่งสเปกเข้า LINE ให้ทีมงานเช็กราคาจริงได้ทันที</p>
+        <h2 class="h2">คำนวณราคาบ้าน + ค่าขนส่ง &amp; ติดตั้ง</h2>
+        <p class="lead">เลือกรุ่นสำเร็จรูปหรือกรอกขนาด กว้าง × ยาว เองได้ ระบบแยกคำนวณรถเฮี๊ยบและงานติดตั้งหน้างานให้อัตโนมัติ พร้อมพิมพ์ใบประเมินราคา</p>
       </div>
 
       <div class="bx-calc-grid reveal">
         <div class="bx-calc-card">
-          <div class="bx-calc-field">
+          <div class="bx-calc-tabs" role="tablist" aria-label="โหมดเลือกขนาดบ้าน">
+            <button type="button" class="bx-calc-tab active" id="bxTabPreset" role="tab" aria-selected="true">📦 เลือกรุ่นมาตรฐาน</button>
+            <button type="button" class="bx-calc-tab" id="bxTabCustom" role="tab" aria-selected="false">📐 กรอก กว้าง × ยาว เอง</button>
+          </div>
+
+          <!-- โหมด 1: เลือกรุ่นสำเร็จรูป -->
+          <div class="bx-calc-field" id="bxPresetWrap">
             <label for="bxModel">1. เลือกรุ่นที่สนใจ</label>
             <select id="bxModel">
-              <option value="30000" data-type="diy" data-bath="0">โครงเหล็กล้วน 3×6 ม. — 30,000 ฿ (ไม่มีผนัง/ไฟ)</option>
-              <option value="49000" data-type="diy" data-bath="0">ชุด DIY ประกอบเอง 3×6 ม. — 49,000 ฿ (ไม่มีรับประกัน)</option>
-              <option value="55000" data-type="std" data-bath="0" selected>รุ่นพร้อมใช้ 3×6 ม. — 55,000 ฿ (ฟรีไฟ + ประกัน 1 ปี)</option>
-              <option value="59000" data-type="std" data-bath="0">รุ่นผนังลายไม้ 3×6 ม. — 59,000 ฿</option>
-              <option value="65000" data-type="std" data-bath="0">รุ่นแบ่ง 2 ห้อง 3×6 ม. — 65,000 ฿</option>
-              <option value="75000" data-type="std" data-bath="0">รุ่นกระจกบานใหญ่ 3×6 ม. — 75,000 ฿</option>
-              <option value="78000" data-type="std" data-bath="0">รุ่นทรงจั่ว 3×6 ม. — 78,000 ฿</option>
-              <option value="80000" data-type="std" data-bath="0">รุ่นทรงจั่ว + ลายไม้ 3×6 ม. — 80,000 ฿</option>
-              <option value="85000" data-type="free100" data-bath="1">⭐ รุ่นพร้อมห้องน้ำ 3×6 ม. — 85,000 ฿ (ส่งฟรี 100 กม.)</option>
-              <option value="95000" data-type="std" data-bath="0">รุ่น Full Glass 3×6 ม. — 95,000 ฿</option>
-              <option value="67000" data-type="std" data-bath="0">รุ่นขนาดใหญ่ 4×6 ม. (มาตรฐาน) — 67,000 ฿</option>
-              <option value="91000" data-type="std" data-bath="1">รุ่นขนาดใหญ่ 4×6 ม. (พร้อมห้องน้ำ) — 91,000 ฿</option>
-              <option value="86000" data-type="free100" data-bath="0">รุ่นหน้าร้าน/ออฟฟิศ 6 ม. (บานเลื่อน 3 ม.) — 86,000 ฿ (ส่งฟรี 100 กม.)</option>
-              <option value="98000" data-type="free100" data-bath="0">รุ่นหน้าร้าน/ออฟฟิศ 6 ม. + แอร์ — 98,000 ฿ (ส่งฟรี 100 กม.)</option>
+              <optgroup label="รุ่นมาตรฐาน 3×6 ม. (ส่งรถเฮี๊ยบ)">
+                <option value="30000" data-type="diy" data-bath="0" data-units="1" data-wide4="0" data-days="1">โครงเหล็กล้วน 3×6 ม. — 30,000 ฿ (ไม่มีผนัง/ไฟ)</option>
+                <option value="49000" data-type="diy" data-bath="0" data-units="1" data-wide4="0" data-days="1">ชุด DIY ประกอบเอง 3×6 ม. — 49,000 ฿ (ไม่มีรับประกัน)</option>
+                <option value="55000" data-type="std" data-bath="0" data-units="1" data-wide4="0" data-days="1" selected>รุ่นพร้อมใช้ 3×6 ม. — 55,000 ฿ (ฟรีไฟ + ประกัน 1 ปี)</option>
+                <option value="59000" data-type="std" data-bath="0" data-units="1" data-wide4="0" data-days="1">รุ่นผนังลายไม้ 3×6 ม. — 59,000 ฿</option>
+                <option value="65000" data-type="std" data-bath="0" data-units="1" data-wide4="0" data-days="1">รุ่นแบ่ง 2 ห้อง 3×6 ม. — 65,000 ฿</option>
+                <option value="75000" data-type="std" data-bath="0" data-units="1" data-wide4="0" data-days="1">รุ่นกระจกบานใหญ่ 3×6 ม. — 75,000 ฿</option>
+                <option value="78000" data-type="std" data-bath="0" data-units="1" data-wide4="0" data-days="1">รุ่นทรงจั่ว 3×6 ม. — 78,000 ฿</option>
+                <option value="80000" data-type="std" data-bath="0" data-units="1" data-wide4="0" data-days="1">รุ่นทรงจั่ว + ลายไม้ 3×6 ม. — 80,000 ฿</option>
+                <option value="85000" data-type="free100" data-bath="1" data-units="1" data-wide4="0" data-days="1">⭐ รุ่นพร้อมห้องน้ำ 3×6 ม. — 85,000 ฿ (ส่งฟรี 100 กม.)</option>
+                <option value="95000" data-type="std" data-bath="0" data-units="1" data-wide4="0" data-days="1">รุ่น Full Glass 3×6 ม. — 95,000 ฿</option>
+                <option value="86000" data-type="free100" data-bath="0" data-units="1" data-wide4="0" data-days="1">รุ่นหน้าร้าน/ออฟฟิศ 6 ม. (บานเลื่อน 3 ม.) — 86,000 ฿ (ส่งฟรี 100 กม.)</option>
+                <option value="98000" data-type="free100" data-bath="0" data-ac="1" data-units="1" data-wide4="0" data-days="1">รุ่นหน้าร้าน/ออฟฟิศ 6 ม. + แอร์ — 98,000 ฿ (ส่งฟรี 100 กม.)</option>
+              </optgroup>
+              <optgroup label="ขนาดสั่งทำพิเศษ (ส่งรถเฮี๊ยบได้สูงสุด 4×6 ม.)">
+                <option value="45000" data-type="std" data-bath="0" data-units="1" data-wide4="0" data-days="1">ขนาด 3×3 ม. (9 ตร.ม.) — 45,000 ฿</option>
+                <option value="48000" data-type="std" data-bath="0" data-units="1" data-wide4="0" data-days="1">ขนาด 3×4 ม. (12 ตร.ม.) — 48,000 ฿</option>
+                <option value="52000" data-type="std" data-bath="0" data-units="1" data-wide4="0" data-days="1">ขนาด 3×5 ม. (15 ตร.ม.) — 52,000 ฿</option>
+                <option value="55000" data-type="std" data-bath="0" data-units="1" data-wide4="1" data-days="1">ขนาด 4×5 ม. (20 ตร.ม. · กว้าง 4 ม. วิ่งกลางคืน) — 55,000 ฿</option>
+                <option value="67000" data-type="std" data-bath="0" data-units="1" data-wide4="1" data-days="1">ขนาด 4×6 ม. (24 ตร.ม. · กว้าง 4 ม. วิ่งกลางคืน) — 67,000 ฿</option>
+                <option value="91000" data-type="std" data-bath="1" data-units="1" data-wide4="1" data-days="1">ขนาด 4×6 ม. (พร้อมห้องน้ำ · กว้าง 4 ม. วิ่งกลางคืน) — 91,000 ฿</option>
+              </optgroup>
+              <optgroup label="ขนาดใหญ่กว่า 4×6 ม. (ติดตั้งหน้างาน)">
+                <option value="67000" data-type="onsite" data-bath="0" data-units="1" data-wide4="0" data-days="1">ขนาด 3×8 ม. (24 ตร.ม. · ติดตั้งหน้างาน) — 67,000 ฿</option>
+                <option value="83000" data-type="onsite" data-bath="0" data-units="1" data-wide4="0" data-days="1">ขนาด 4×8 ม. (32 ตร.ม. · ติดตั้งหน้างาน) — 83,000 ฿</option>
+                <option value="110000" data-type="onsite" data-bath="0" data-units="2" data-wide4="0" data-days="2">ขนาด 6×6 ม. (2 ตู้ 3×6 ต่อกัน) — 110,000 ฿</option>
+                <option value="110000" data-type="onsite" data-bath="0" data-units="2" data-wide4="0" data-days="2">ขนาด 3×12 ม. (2 ตู้ 3×6 ต่อยาว) — 110,000 ฿</option>
+                <option value="134000" data-type="onsite" data-bath="0" data-units="2" data-wide4="0" data-days="2">ขนาด 6×8 ม. (2 ตู้ 3×8 ต่อกัน) — 134,000 ฿</option>
+                <option value="135000" data-type="onsite" data-bath="0" data-units="3" data-wide4="0" data-days="3">ขนาด 3×9 ม. (3 ตู้ 3×3 ต่อกัน) — 135,000 ฿</option>
+                <option value="220000" data-type="onsite" data-bath="0" data-units="4" data-wide4="0" data-days="3">ขนาด 6×12 ม. (4 ตู้ 3×6 ต่อกัน) — 220,000 ฿</option>
+                <option value="268000" data-type="onsite" data-bath="0" data-units="4" data-wide4="0" data-days="3">ขนาด 6×16 ม. (4 ตู้ 3×8 ต่อกัน) — 268,000 ฿</option>
+                <option value="332000" data-type="onsite" data-bath="0" data-units="4" data-wide4="0" data-days="3">ขนาด 8×16 ม. (4 ตู้ 4×8 ต่อกัน) — 332,000 ฿</option>
+              </optgroup>
             </select>
           </div>
 
+          <!-- โหมด 2: กรอก กว้าง x ยาว เอง -->
+          <div class="bx-custom-box" id="bxCustomWrap" style="display:none">
+            <label style="display:block;font-weight:700;font-size:.84rem;color:var(--ink-2);margin-bottom:8px">1. กรอกขนาดที่ต้องการ (เมตร)</label>
+            <div class="bx-custom-grid">
+              <div class="bx-calc-field" style="margin-bottom:0">
+                <label for="bxCustW">ความกว้าง (ม.)</label>
+                <input type="number" id="bxCustW" min="3" max="30" step="1" value="4">
+              </div>
+              <div class="bx-calc-field" style="margin-bottom:0">
+                <label for="bxCustL">ความยาว (ม.)</label>
+                <input type="number" id="bxCustL" min="3" max="30" step="1" value="6">
+              </div>
+            </div>
+            <div class="bx-custom-info" id="bxCustomInfo">
+              ขนาด 4×6 ม. (24 ตร.ม.) · 1 ตู้ · ประกอบสำเร็จส่งรถเฮี๊ยบ (กว้าง 4 ม. วิ่งกลางคืน)
+            </div>
+          </div>
+
           <div class="bx-calc-field">
-            <label>2. ออปชันเสริม (ต่อหลัง)</label>
+            <label>2. ออปชันเสริม (ต่อหลัง / ต่อชุด)</label>
             <label class="bx-calc-check" id="bxBathWrap">
               <input type="checkbox" id="bxOptBath" value="24000">
               <span>เพิ่มห้องน้ำในตัว (ยกพื้น 15 ซม. ไม่ต้องเจาะพื้น) <strong>+24,000 ฿</strong></span>
             </label>
             <label class="bx-calc-check">
               <input type="checkbox" id="bxOptVinyl" value="5000">
-              <span>ปูพื้นกระเบื้องยางลายไม้ <strong>+5,000 ฿</strong></span>
+              <span>ปูพื้นกระเบื้องยางลายไม้ (คิดต่อตู้โมดูล) <strong>+5,000 ฿/ตู้</strong></span>
             </label>
+            <div style="margin-top:8px" id="bxAcWrap">
+              <label for="bxOptAC" style="font-size:.8rem;color:var(--muted);margin-bottom:4px">ติดตั้งแอร์พร้อมใช้ (ต่อชุด)</label>
+              <select id="bxOptAC">
+                <option value="0">ไม่ติดแอร์ (0 ฿)</option>
+                <option value="12000">แอร์ 9,000 BTU (+12,000 ฿)</option>
+                <option value="14000">แอร์ 12,000 BTU (+14,000 ฿)</option>
+              </select>
+            </div>
           </div>
 
           <div class="bx-calc-row">
             <div class="bx-calc-field">
-              <label for="bxQty">3. จำนวน (หลัง)</label>
+              <label for="bxQty">3. จำนวน (ชุด/หลัง)</label>
               <input type="number" id="bxQty" min="1" max="100" value="1">
             </div>
             <div class="bx-calc-field">
@@ -1460,21 +1570,22 @@ ul{list-style:none}
           </div>
 
           <div class="bx-calc-field" style="margin-bottom:0">
-            <label for="bxProvince">จังหวัด / อำเภอที่จะติดตั้ง (ไม่บังคับ)</label>
-            <input type="text" id="bxProvince" placeholder="เช่น อ.เมือง จ.อุดรธานี">
+            <label for="bxProvince">ชื่อลูกค้า / จังหวัดที่จะติดตั้ง (แสดงในใบประเมินราคา)</label>
+            <input type="text" id="bxProvince" placeholder="เช่น คุณสมชาย · อ.เมือง จ.อุดรธานี">
           </div>
         </div>
 
         <div class="bx-calc-summary">
           <h3>สรุปงบประมาณเบื้องต้น</h3>
           <div class="bx-calc-line">
-            <span>ค่าบ้าน + ออปชัน (<span id="bxSumQty">1</span> หลัง)</span>
+            <span>ค่าบ้าน + ออปชัน (<span id="bxSumQty">1</span> ชุด)</span>
             <strong id="bxSumHouse">55,000 ฿</strong>
           </div>
           <div class="bx-calc-line">
-            <span>ค่าขนส่งโดยประมาณ (<span id="bxSumShipRule">50 กม. แรก</span>)</span>
+            <span>ค่าขนส่ง &amp; ติดตั้ง (<span id="bxSumShipRule">รถเฮี๊ยบ 50 กม. แรก</span>)</span>
             <strong id="bxSumShip">4,000 ฿</strong>
           </div>
+          <div class="bx-calc-sublines" id="bxShipBreakdown" style="display:none"></div>
           <div class="bx-calc-divider"></div>
           <div class="bx-calc-total">
             <span>รวมประมาณการ</span>
@@ -1486,14 +1597,15 @@ ul{list-style:none}
           </div>
 
           <ul class="bx-calc-meta">
-            <li>มัดจำจองคิวเริ่มต้น 5,000–10,000 บาท ที่เหลือชำระเมื่อสินค้าถึงหน้างาน</li>
-            <li>ราคาประเมินยังไม่รวม VAT 7% และงานปรับระดับดิน/วางตอม่อหน้างาน</li>
+            <li>มัดจำจองคิวเริ่มต้น 5,000–10,000 บาท (หรือ 15–30% สำหรับงานติดตั้งหน้างาน)</li>
+            <li>ราคาประเมินยังไม่รวม VAT 7%, งานปรับระดับดิน/วางตอม่อ และค่าเชื่อม-ซีลรอยต่อพิเศษ (กรณีต่อหลายตู้)</li>
             <li id="bxWarrantyNote">รับประกันโครงสร้างและการรั่วซึม 1 ปีเต็ม (ไม่รวมการดัดแปลงภายหลัง)</li>
           </ul>
 
           <div class="bx-calc-actions">
             <a id="bxLineBtn" class="btn btn--line btn--block" href="#" target="_blank" rel="noopener">💬 ส่งสเปกนี้เข้า LINE ประเมินราคาจริง</a>
-            <a class="btn btn--ghost btn--block" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18)" href="tel:0829630967">📞 โทรคุยกับคุณเหลียง 082-963-0967</a>
+            <button type="button" id="bxPrintBtn" class="btn bx-calc-print-btn btn--block">🖨️ พิมพ์ / บันทึกใบประเมินราคา (PDF)</button>
+            <a class="btn btn--ghost btn--block" style="background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.16)" href="tel:0829630967">📞 โทรคุยกับคุณเหลียง 082-963-0967</a>
           </div>
         </div>
       </div>
@@ -1990,13 +2102,23 @@ ul{list-style:none}
     reveals.forEach(function(el){ el.classList.add('in'); });
   }
 
-  /* ---------- Price & Shipping Calculator ---------- */
+  /* ---------- Price & Shipping Calculator (Preset + Custom WxL + Print) ---------- */
   var elModel = document.getElementById('bxModel');
   if(elModel){
     var LINE_OA_ID = '@413bdnjx';
+    var tabPreset = document.getElementById('bxTabPreset');
+    var tabCustom = document.getElementById('bxTabCustom');
+    var presetWrap = document.getElementById('bxPresetWrap');
+    var customWrap = document.getElementById('bxCustomWrap');
+    var elCustW = document.getElementById('bxCustW');
+    var elCustL = document.getElementById('bxCustL');
+    var elCustInfo = document.getElementById('bxCustomInfo');
+
     var elBath = document.getElementById('bxOptBath');
     var elBathWrap = document.getElementById('bxBathWrap');
     var elVinyl = document.getElementById('bxOptVinyl');
+    var elAC = document.getElementById('bxOptAC');
+    var elAcWrap = document.getElementById('bxAcWrap');
     var elQty = document.getElementById('bxQty');
     var elBranch = document.getElementById('bxBranch');
     var elDist = document.getElementById('bxDist');
@@ -2007,47 +2129,176 @@ ul{list-style:none}
     var outHouse = document.getElementById('bxSumHouse');
     var outShipRule = document.getElementById('bxSumShipRule');
     var outShip = document.getElementById('bxSumShip');
+    var outBreakdown = document.getElementById('bxShipBreakdown');
     var outTotal = document.getElementById('bxSumTotal');
     var outBulk = document.getElementById('bxBulkNote');
     var outWarranty = document.getElementById('bxWarrantyNote');
     var btnLine = document.getElementById('bxLineBtn');
+    var btnPrint = document.getElementById('bxPrintBtn');
 
+    var calcMode = 'preset';
+    var lastCalcState = {};
     var fmt = function(n){ return n.toLocaleString('th-TH') + ' ฿'; };
 
-    var updateCalc = function(){
-      var opt = elModel.options[elModel.selectedIndex];
-      var basePrice = Number(opt.value);
-      var shipType = opt.dataset.type;
-      var hasBath = opt.dataset.bath === '1';
+    function singleModulePrice(w, l){
+      var a = w * l;
+      if(w === 3 && l === 3) return 45000;
+      if((w === 3 && l === 4) || (w === 4 && l === 3)) return 48000;
+      if((w === 3 && l === 5) || (w === 5 && l === 3)) return 52000;
+      if(a <= 18 || (w === 4 && l === 5) || (w === 5 && l === 4)) return 55000;
+      return 55000 + Math.round((a - 18) * 2000);
+    }
+
+    function estDaysByUnits(u){
+      if(u <= 1) return 1;
+      if(u === 2) return 2;
+      if(u <= 4) return 3;
+      if(u === 5) return 4;
+      if(u <= 8) return 5;
+      if(u <= 10) return 7;
+      if(u <= 15) return 10;
+      return Math.max(10, Math.ceil(u * 0.6));
+    }
+
+    function computeCustomSpec(rawW, rawL){
+      var w = Math.max(3, Math.min(30, Number(rawW) || 3));
+      var l = Math.max(3, Math.min(30, Number(rawL) || 6));
+      var shortSide = Math.min(w, l);
+      var longSide = Math.max(w, l);
+      var totalArea = Math.round(shortSide * longSide * 10) / 10;
+
+      // Special 3x9 -> 3 units of 3x3
+      if(shortSide === 3 && longSide === 9){
+        return {
+          title: 'ขนาด 3×9 ม. (27 ตร.ม. · 3 ตู้ 3×3 ต่อกัน)',
+          basePrice: 135000,
+          units: 3,
+          shipType: 'onsite',
+          wide4: false,
+          hasBath: false,
+          days: 3
+        };
+      }
+
+      var cols = Math.ceil(shortSide / 4);
+      var rows = Math.ceil(longSide / 8);
+      var units = cols * rows;
+      var unitW = shortSide / cols;
+      var unitL = longSide / rows;
+      var unitPrice = singleModulePrice(unitW, unitL);
+      var basePrice = units * unitPrice;
+
+      var canCrane = (units === 1 && longSide <= 6 && shortSide <= 4);
+      var wide4 = (canCrane && shortSide > 3);
+      var shipType = canCrane ? 'std' : 'onsite';
+      var days = estDaysByUnits(units);
+
+      var modeDesc = canCrane
+        ? (wide4 ? 'ประกอบสำเร็จส่งรถเฮี๊ยบ (กว้าง 4 ม. วิ่งกลางคืน +3,000 ฿)' : 'ประกอบสำเร็จส่งรถเฮี๊ยบ')
+        : ('ติดตั้งหน้างาน · ' + units + ' ตู้ (' + (Math.round(unitW*10)/10) + '×' + (Math.round(unitL*10)/10) + ' ม./ตู้)');
+
+      return {
+        title: 'ขนาด ' + w + '×' + l + ' ม. (' + totalArea + ' ตร.ม.)',
+        basePrice: basePrice,
+        units: units,
+        shipType: shipType,
+        wide4: wide4,
+        hasBath: false,
+        days: days,
+        infoText: 'ขนาด ' + w + '×' + l + ' ม. (' + totalArea + ' ตร.ม.) · ' + modeDesc
+      };
+    }
+
+    function updateCalc(){
       var qty = Math.max(1, parseInt(elQty.value, 10) || 1);
       var dist = Number(elDist.value);
-
       elDistLabel.textContent = dist;
 
-      if(hasBath){
+      var spec;
+      if(calcMode === 'preset'){
+        var opt = elModel.options[elModel.selectedIndex];
+        spec = {
+          title: opt.textContent,
+          basePrice: Number(opt.value),
+          units: Number(opt.dataset.units || 1),
+          shipType: opt.dataset.type,
+          wide4: opt.dataset.wide4 === '1',
+          hasBath: opt.dataset.bath === '1',
+          hasAC: opt.dataset.ac === '1',
+          days: Number(opt.dataset.days || 1)
+        };
+      } else {
+        spec = computeCustomSpec(elCustW.value, elCustL.value);
+        elCustInfo.textContent = spec.infoText;
+      }
+
+      if(spec.hasBath){
         elBath.checked = false;
         elBathWrap.classList.add('is-disabled');
       } else {
         elBathWrap.classList.remove('is-disabled');
       }
-
-      var addonPerUnit = (elBath.checked ? 24000 : 0) + (elVinyl.checked ? 5000 : 0);
-      var houseTotal = (basePrice + addonPerUnit) * qty;
-
-      var shipPerUnit = 0;
-      var shipRuleText = '';
-      if(shipType === 'free100'){
-        shipPerUnit = dist <= 100 ? 0 : (dist - 100) * 50;
-        shipRuleText = dist <= 100 ? 'ส่งฟรีใน 100 กม.' : 'ฟรี 100 กม. + ส่วนเกิน 50 บ./กม.';
-      } else if(shipType === 'diy'){
-        shipPerUnit = dist * 150;
-        shipRuleText = 'ขนส่งวัสดุ DIY 150 บ./กม.';
+      if(spec.hasAC){
+        elAC.value = '0';
+        elAC.disabled = true;
+        elAcWrap.style.opacity = '0.45';
       } else {
-        shipPerUnit = dist <= 50 ? 4000 : 4000 + (dist - 50) * 50;
-        shipRuleText = dist <= 50 ? '50 กม. แรกเหมา 4,000 บ.' : '4,000 บ. + ส่วนเกิน 50 บ./กม.';
+        elAC.disabled = false;
+        elAcWrap.style.opacity = '1';
       }
 
-      var shipTotal = shipPerUnit * qty;
+      var totalUnitsAll = spec.units * qty;
+      var bathAdd = elBath.checked ? (24000 * qty) : 0;
+      var vinylAdd = elVinyl.checked ? (5000 * totalUnitsAll) : 0;
+      var acPrice = Number(elAC.value || 0);
+      var acAdd = acPrice * qty;
+      var houseTotal = (spec.basePrice * qty) + bathAdd + vinylAdd + acAdd;
+
+      var shipTotal = 0;
+      var shipRuleText = '';
+      var breakdownLines = [];
+
+      if(spec.shipType === 'free100'){
+        var perFree = dist <= 100 ? 0 : (dist - 100) * 50;
+        shipTotal = perFree * qty;
+        shipRuleText = dist <= 100 ? 'ส่งฟรีใน 100 กม.' : 'ฟรี 100 กม. + ส่วนเกิน 50 บ./กม.';
+      } else if(spec.shipType === 'diy'){
+        shipTotal = (dist * 150) * qty;
+        shipRuleText = 'ขนส่งวัสดุ DIY 150 บ./กม.';
+      } else if(spec.shipType === 'onsite'){
+        // 1) Material transport: 4–6 units per large truck (use 5 units/truck midpoint)
+        var trucks = Math.ceil(totalUnitsAll / 5);
+        var matRate = dist <= 50 ? 4000 : 4000 + (dist - 50) * 50;
+        var matCost = trucks * matRate;
+        // 2) Team fuel round-trip: 20 THB/km * 2 * dist
+        var fuelCost = dist * 2 * 20;
+        // 3) Crew allowance: 6 persons * 150 THB/day * estDays
+        var workDays = estDaysByUnits(totalUnitsAll);
+        var allowanceCost = 6 * 150 * workDays;
+
+        shipTotal = matCost + fuelCost + allowanceCost;
+        shipRuleText = 'ติดตั้งหน้างาน (' + trucks + ' เที่ยวรถ · ทีม 6 คน ' + workDays + ' วัน)';
+        breakdownLines = [
+          ['ค่าขนวัสดุ (' + trucks + ' คัน · ใส่ได้ 4–6 ตู้/คัน)', fmt(matCost)],
+          ['ค่าน้ำมันทีมช่างไป-กลับ (' + (dist*2) + ' กม. × 20 บ.)', fmt(fuelCost)],
+          ['เบี้ยเลี้ยงช่าง (6 คน × 150 บ. × ' + workDays + ' วัน)', fmt(allowanceCost)]
+        ];
+      } else {
+        // Factory pre-assembled crane-truck (3x3 up to max 4x6)
+        var craneBase = dist <= 50 ? 4000 : 4000 + (dist - 50) * 50;
+        var nightFee = spec.wide4 ? 3000 : 0;
+        shipTotal = (craneBase + nightFee) * qty;
+        shipRuleText = spec.wide4
+          ? 'รถเฮี๊ยบ + กว้าง 4 ม. วิ่งกลางคืน (+3,000 บ./หลัง)'
+          : (dist <= 50 ? 'รถเฮี๊ยบ 50 กม. แรกเหมา 4,000 บ.' : 'รถเฮี๊ยบ 4,000 บ. + เกิน 50 กม. (50 บ./กม.)');
+        if(spec.wide4){
+          breakdownLines = [
+            ['ค่ารถเฮี๊ยบตามระยะทาง (' + qty + ' หลัง)', fmt(craneBase * qty)],
+            ['ค่าขนส่งพิเศษกว้าง 4 ม. เดินทางกลางคืน', fmt(nightFee * qty)]
+          ];
+        }
+      }
+
       var grandTotal = houseTotal + shipTotal;
 
       outQty.textContent = qty;
@@ -2055,36 +2306,122 @@ ul{list-style:none}
       outShipRule.textContent = shipRuleText;
       outShip.textContent = shipTotal === 0 ? 'ฟรี!' : fmt(shipTotal);
       outTotal.textContent = fmt(grandTotal);
-      outBulk.style.display = qty >= 10 ? 'block' : 'none';
+      outBulk.style.display = totalUnitsAll >= 10 ? 'block' : 'none';
 
-      outWarranty.textContent = shipType === 'diy'
+      if(breakdownLines.length){
+        outBreakdown.innerHTML = breakdownLines.map(function(row){
+          return '<div class="bx-calc-subline"><span>' + row[0] + '</span><span>' + row[1] + '</span></div>';
+        }).join('');
+        outBreakdown.style.display = 'flex';
+      } else {
+        outBreakdown.style.display = 'none';
+      }
+
+      outWarranty.textContent = spec.shipType === 'diy'
         ? 'หมายเหตุ: รุ่นโครงเหล็ก/DIY ไม่มีรับประกันหลังการติดตั้ง'
         : 'รับประกันโครงสร้างและการรั่วซึม 1 ปีเต็ม (ไม่รวมการดัดแปลงภายหลัง)';
 
       var addons = [];
-      if(elBath.checked) addons.push('เพิ่มห้องน้ำ (+24,000)');
-      if(elVinyl.checked) addons.push('ปูพื้นกระเบื้องยาง (+5,000)');
+      if(elBath.checked) addons.push('เพิ่มห้องน้ำ (+24,000/ชุด)');
+      if(elVinyl.checked) addons.push('ปูพื้นกระเบื้องยาง (+5,000/ตู้)');
+      if(acPrice > 0) addons.push(elAC.options[elAC.selectedIndex].textContent);
       var locText = (elProvince.value || '').trim() || 'ยังไม่ระบุ';
+
+      lastCalcState = {
+        specTitle: spec.title,
+        addonsText: addons.length ? addons.join(', ') : 'ไม่มี',
+        qty: qty,
+        totalUnitsAll: totalUnitsAll,
+        branch: elBranch.value,
+        dist: dist,
+        locText: locText,
+        houseTotal: houseTotal,
+        shipTotal: shipTotal,
+        shipRuleText: shipRuleText,
+        breakdownLines: breakdownLines,
+        grandTotal: grandTotal,
+        warrantyText: outWarranty.textContent
+      };
 
       var msg = [
         'สวัสดีครับ สนใจประเมินราคา BOXSPACE จากหน้าเว็บ:',
-        '- รุ่น: ' + opt.textContent,
-        '- ออปชันเสริม: ' + (addons.length ? addons.join(', ') : 'ไม่มี'),
-        '- จำนวน: ' + qty + ' หลัง',
+        '- แบบที่เลือก: ' + spec.title,
+        '- ออปชันเสริม: ' + lastCalcState.addonsText,
+        '- จำนวน: ' + qty + ' ชุด (' + totalUnitsAll + ' ตู้โมดูล)',
         '- สาขาใกล้สุด: ' + elBranch.value + ' (ประมาณ ' + dist + ' กม.)',
-        '- พื้นที่ติดตั้ง: ' + locText,
-        '- งบประมาณเบื้องต้น: ' + fmt(grandTotal) + ' (ค่าบ้าน ' + fmt(houseTotal) + ' + ค่าส่ง ' + (shipTotal === 0 ? 'ฟรี' : fmt(shipTotal)) + ')',
+        '- พื้นที่/ชื่อติดต่อ: ' + locText,
+        '- ค่าบ้าน + ออปชัน: ' + fmt(houseTotal),
+        '- ค่าขนส่ง/ติดตั้ง (' + shipRuleText + '): ' + (shipTotal === 0 ? 'ฟรี' : fmt(shipTotal)),
+        '- รวมประมาณการ: ' + fmt(grandTotal),
         'รบกวนช่วยเช็กราคาจริงและคิวจัดส่งให้หน่อยครับ'
       ].join('\n');
 
       btnLine.href = 'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_OA_ID) + '/?' + encodeURIComponent(msg);
-    };
+    }
 
-    [elModel, elBath, elVinyl, elQty, elBranch, elDist, elProvince].forEach(function(el){
+    tabPreset.addEventListener('click', function(){
+      calcMode = 'preset';
+      tabPreset.classList.add('active'); tabPreset.setAttribute('aria-selected', 'true');
+      tabCustom.classList.remove('active'); tabCustom.setAttribute('aria-selected', 'false');
+      presetWrap.style.display = 'block';
+      customWrap.style.display = 'none';
+      updateCalc();
+    });
+    tabCustom.addEventListener('click', function(){
+      calcMode = 'custom';
+      tabCustom.classList.add('active'); tabCustom.setAttribute('aria-selected', 'true');
+      tabPreset.classList.remove('active'); tabPreset.setAttribute('aria-selected', 'false');
+      presetWrap.style.display = 'none';
+      customWrap.style.display = 'block';
+      updateCalc();
+    });
+
+    [elModel, elCustW, elCustL, elBath, elVinyl, elAC, elQty, elBranch, elDist, elProvince].forEach(function(el){
       el.addEventListener('input', updateCalc);
       el.addEventListener('change', updateCalc);
     });
     updateCalc();
+
+    if(btnPrint){
+      btnPrint.addEventListener('click', function(){
+        var s = lastCalcState;
+        var today = new Date().toLocaleDateString('th-TH', {year:'numeric', month:'long', day:'numeric'});
+        var rowsHtml = s.breakdownLines.map(function(r){
+          return '<tr><td style="padding-left:24px;color:#475569">• ' + r[0] + '</td><td class="num">' + r[1] + '</td></tr>';
+        }).join('');
+        var win = window.open('', '_blank', 'width=820,height=920');
+        if(!win){ alert('กรุณาอนุญาตป๊อปอัป (Pop-up) เพื่อเปิดหน้าพิมพ์ใบประเมินราคา'); return; }
+        win.document.write('<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>ใบประเมินราคาเบื้องต้น BOXSPACE</title>' +
+          '<style>body{font-family:"Noto Sans Thai",sans-serif;color:#0f172a;padding:32px;max-width:760px;margin:0 auto;line-height:1.5}' +
+          '.head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #ff6a2b;padding-bottom:14px;margin-bottom:18px}' +
+          '.brand{font-size:20px;font-weight:800;color:#ff6a2b}.co{font-size:12px;color:#475569;margin-top:4px}' +
+          '.badge{background:#fff2eb;color:#c2410c;border:1px solid #fed7aa;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700}' +
+          '.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;font-size:13px;margin-bottom:18px}' +
+          'table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:14px}' +
+          'th,td{padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:left}' +
+          'th{background:#f1f5f9;font-weight:700}.num{text-align:right;white-space:nowrap}' +
+          '.total td{font-size:17px;font-weight:800;color:#c2410c;border-top:2px solid #0f172a;border-bottom:2px solid #0f172a;background:#fffaf6}' +
+          '.note{font-size:12px;color:#475569;background:#f8fafc;padding:12px 14px;border-radius:8px;border:1px solid #e2e8f0}' +
+          '.btns{margin-top:18px;text-align:center}.btn-p{background:#ff6a2b;color:#fff;border:0;padding:10px 22px;border-radius:99px;font-weight:700;font-size:14px;cursor:pointer}' +
+          '@media print{.btns{display:none}}</style></head><body>' +
+          '<div class="head"><div><div class="brand">BOXSPACE CONTAINER HOME</div><div class="co">บริษัท เอชซีที อินทิเกรต เคหะ เทคโนโลยี จำกัด (เลขผู้เสียภาษี 0115568024251)<br>โทร 082-963-0967 · LINE: @413bdnjx · เว็บไซต์: https://lig36.github.io/Boxspace-/</div></div>' +
+          '<div class="badge">ใบประเมินราคาเบื้องต้น</div></div>' +
+          '<div class="meta"><div><strong>วันที่ประเมิน:</strong> ' + today + '</div><div><strong>สาขาต้นทาง:</strong> ' + s.branch + ' (~' + s.dist + ' กม.)</div>' +
+          '<div><strong>ลูกค้า / พื้นที่:</strong> ' + s.locText + '</div><div><strong>จำนวน:</strong> ' + s.qty + ' ชุด (' + s.totalUnitsAll + ' ตู้โมดูล)</div></div>' +
+          '<table><thead><tr><th>รายการ</th><th class="num">ประมาณการ (บาท)</th></tr></thead><tbody>' +
+          '<tr><td><strong>' + s.specTitle + '</strong><br><small style="color:#64748b">ออปชันเสริม: ' + s.addonsText + '</small></td><td class="num"><strong>' + fmt(s.houseTotal) + '</strong></td></tr>' +
+          '<tr><td><strong>ค่าขนส่ง &amp; ติดตั้ง</strong> (' + s.shipRuleText + ')</td><td class="num"><strong>' + (s.shipTotal === 0 ? 'ฟรี!' : fmt(s.shipTotal)) + '</strong></td></tr>' +
+          rowsHtml +
+          '<tr class="total"><td>รวมงบประมาณเบื้องต้น (ยังไม่รวม VAT 7%)</td><td class="num">' + fmt(s.grandTotal) + '</td></tr>' +
+          '</tbody></table>' +
+          '<div class="note"><strong>หมายเหตุสำคัญ:</strong><br>• เอกสารนี้เป็นการประเมินงบเบื้องต้นจากหน้าเว็บไซต์ รอฝ่ายขายตรวจสอบคิวผลิตและสภาพหน้างานจริงก่อนยืนยันราคา<br>' +
+          '• ราคายังไม่รวมภาษีมูลค่าเพิ่ม (VAT 7%), งานปรับระดับดิน/วางตอม่อ 6 จุด และค่าเชื่อม-ซีลรอยต่อพิเศษ (กรณีต่อหลายตู้)<br>' +
+          '• ' + s.warrantyText + '</div>' +
+          '<div class="btns"><button class="btn-p" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF</button></div>' +
+          '</body></html>');
+        win.document.close();
+      });
+    }
   }
 
   /* ---------- Toast ---------- */
@@ -2144,6 +2481,35 @@ ul{list-style:none}
     });
   }
 
+
+  /* ---------- Pixel Event Tracking (Meta + TikTok + Google) ---------- */
+  function trackLeadEvent(eventName, label){
+    try {
+      if(window.fbq && window.BX_META_PIXEL_ID){
+        window.fbq('track', eventName === 'SubmitForm' ? 'Lead' : 'Contact', { content_name: label });
+      }
+      if(window.ttq && window.BX_TIKTOK_PIXEL_ID){
+        window.ttq.track(eventName === 'SubmitForm' ? 'SubmitForm' : 'Contact', { description: label });
+      }
+      if(window.gtag && (window.BX_GA4_ID || window.BX_GOOGLE_ADS_ID)){
+        window.gtag('event', eventName === 'SubmitForm' ? 'generate_lead' : 'contact', { event_label: label });
+      }
+    } catch(err){}
+  }
+
+  document.querySelectorAll('a[href*="line.me"]').forEach(function(a){
+    a.addEventListener('click', function(){ trackLeadEvent('Contact', 'LINE_Click'); });
+  });
+  document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
+    a.addEventListener('click', function(){ trackLeadEvent('Contact', 'Phone_Click'); });
+  });
+  if(form){
+    form.addEventListener('submit', function(){ trackLeadEvent('SubmitForm', 'Lead_Form_Submit'); });
+  }
+  var calcPrintBtn = document.getElementById('bxPrintBtn');
+  if(calcPrintBtn){
+    calcPrintBtn.addEventListener('click', function(){ trackLeadEvent('Contact', 'Calculator_Print_PDF'); });
+  }
 })();
 </script>
 </body>
